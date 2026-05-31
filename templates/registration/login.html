@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Login Admin — SIMINVENT BEM FMIPA USK{% endblock %}
+
+{% block content %}
+<div class="container section-padding" style="min-height: 80vh; display: flex; align-items: center; justify-content: center;">
+    <div class="row w-100 justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="p-5" style="background: var(--colors-surface-card); border: 1px solid var(--colors-hairline);">
+                <div class="text-center mb-5">
+                    <div class="m-stripe-divider mb-4 mx-auto" style="width: 48px;">
+                        <div class="stripe-blue-light"></div>
+                        <div class="stripe-blue-dark"></div>
+                        <div class="stripe-red"></div>
+                    </div>
+                    <h2 class="mb-2">LOGIN ADMIN</h2>
+                    <p class="text-muted">Masuk ke sistem dashboard SIMINVENT</p>
+                </div>
+
+                <form method="POST">
+                    {% csrf_token %}
+                    
+                    {% if form.non_field_errors %}
+                    <div class="alert alert-danger rounded-0 border-0 bg-dark text-white p-3 mb-4">
+                        {% for error in form.non_field_errors %}
+                        <i class="bi bi-exclamation-triangle me-2"></i> {{ error }}
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+
+                    <div class="mb-4">
+                        <label for="id_username" class="form-label-custom">
+                            USERNAME
+                        </label>
+                        {{ form.username }}
+                        {% if form.username.errors %}
+                        <div class="text-danger small mt-1">{{ form.username.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-5">
+                        <label for="id_password" class="form-label-custom">
+                            PASSWORD
+                        </label>
+                        {{ form.password }}
+                        {% if form.password.errors %}
+                        <div class="text-danger small mt-1">{{ form.password.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+
+                    <button type="submit" class="btn-primary-custom w-100 py-3 mb-3" style="font-size: 16px;">
+                        MASUK
+                    </button>
+                    
+                    <input type="hidden" name="next" value="{{ next }}">
+                </form>
+
+                <!-- Quick Login Integration -->
+                <div class="mt-4 pt-4 border-top border-secondary">
+                    <p class="text-muted text-center" style="font-size: 12px; letter-spacing: 1px;">INTEGRASI LANGSUNG</p>
+                    <div class="d-grid gap-2">
+                        <button type="button" onclick="autoFillAndSubmit('admin', 'admin123')" class="btn" style="background: var(--colors-surface-soft); border: 1px solid var(--colors-hairline); color: var(--colors-on-dark); font-weight: 700; letter-spacing: 1px; padding: 12px;">
+                            <i class="bi bi-lightning-charge-fill text-warning me-2"></i> LOGIN SEBAGAI ADMIN DEMO
+                        </button>
+                        <a href="{% url 'admin:index' %}" class="btn" style="background: transparent; border: 1px solid var(--colors-hairline); color: var(--colors-m-blue-light); font-weight: 700; letter-spacing: 1px; padding: 12px;">
+                            <i class="bi bi-database-fill-gear me-2"></i> BUKA DJANGO ADMIN
+                        </a>
+                    </div>
+                </div>
+
+                <div class="text-center mt-5">
+                    <a href="{% url 'home' %}" class="text-link text-muted" style="font-size: 12px;">← KEMBALI KE BERANDA</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function autoFillAndSubmit(username, password) {
+        document.getElementById("id_username").value = username;
+        document.getElementById("id_password").value = password;
+        document.querySelector("form").submit();
+    }
+
+    document.addEventListener("DOMContentLoaded", function() {
+        const usernameInput = document.getElementById("id_username");
+        const passwordInput = document.getElementById("id_password");
+        
+        if (usernameInput) {
+            usernameInput.className = "form-control-custom";
+            usernameInput.placeholder = "Masukkan username";
+        }
+        
+        if (passwordInput) {
+            passwordInput.className = "form-control-custom";
+            passwordInput.placeholder = "Masukkan password";
+        }
+    });
+</script>
+{% endblock %}

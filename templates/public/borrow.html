@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Form Peminjaman — SIMINVENT BEM FMIPA USK{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<div class="hero-photo-band" style="min-height: 40vh; background-image: url('https://images.unsplash.com/photo-1580273916550-e323be2ae537?q=80&w=2064&auto=format&fit=crop');">
+    <div class="container hero-content">
+        <h1>AJUKAN PEMINJAMAN</h1>
+        <p class="text-white" style="font-size: 18px; font-weight: 300;">Isi formulir berikut untuk meminjam barang dari inventaris</p>
+    </div>
+</div>
+
+<div class="container section-padding">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="p-5" style="background: var(--colors-surface-card); border: 1px solid var(--colors-hairline);">
+                <form method="POST" action="{% url 'borrow_item' %}" id="borrowForm">
+                    {% csrf_token %}
+                    
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <label for="id_nama_peminjam" class="form-label-custom">
+                                NAMA LENGKAP
+                            </label>
+                            {{ form.nama_peminjam }}
+                            {% if form.nama_peminjam.errors %}
+                            <div class="text-danger small mt-1">{{ form.nama_peminjam.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-6">
+                            <label for="id_nim" class="form-label-custom">
+                                NIM
+                            </label>
+                            {{ form.nim }}
+                            {% if form.nim.errors %}
+                            <div class="text-danger small mt-1">{{ form.nim.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <label for="id_no_hp" class="form-label-custom">
+                                NOMOR WHATSAPP
+                            </label>
+                            {{ form.no_hp }}
+                            {% if form.no_hp.errors %}
+                            <div class="text-danger small mt-1">{{ form.no_hp.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-6">
+                            <label for="id_barang" class="form-label-custom">
+                                BARANG YANG DIPINJAM
+                            </label>
+                            {{ form.barang }}
+                            {% if form.barang.errors %}
+                            <div class="text-danger small mt-1">{{ form.barang.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="id_tanggal_pinjam" class="form-label-custom">
+                                TANGGAL PINJAM
+                            </label>
+                            {{ form.tanggal_pinjam }}
+                            {% if form.tanggal_pinjam.errors %}
+                            <div class="text-danger small mt-1">{{ form.tanggal_pinjam.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-6">
+                            <label for="id_tanggal_kembali" class="form-label-custom">
+                                TANGGAL KEMBALI
+                            </label>
+                            {{ form.tanggal_kembali }}
+                            {% if form.tanggal_kembali.errors %}
+                            <div class="text-danger small mt-1">{{ form.tanggal_kembali.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="col-12">
+                            <label for="id_keperluan" class="form-label-custom">
+                                KEPERLUAN PEMINJAMAN
+                            </label>
+                            {{ form.keperluan }}
+                            {% if form.keperluan.errors %}
+                            <div class="text-danger small mt-1">{{ form.keperluan.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="mt-5 pt-4 border-top border-secondary">
+                        <button type="submit" class="btn-primary-custom w-100 py-3" style="font-size: 16px;">
+                            KIRIM PERMOHONAN
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

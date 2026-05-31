@@ -1,0 +1,137 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SIMINVENT - Sistem Informasi Inventaris dan Peminjaman Barang BEM FMIPA Universitas Syiah Kuala">
+    <title>{% block title %}SIMINVENT BEM FMIPA USK{% endblock %}</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="{% static 'css/style.css' %}" rel="stylesheet">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom sticky-top" id="mainNavbar">
+        <div class="container">
+            <a class="navbar-brand navbar-brand-custom d-flex align-items-center gap-2" href="{% url 'home' %}">
+                <div class="d-flex" style="height: 24px; width: 36px; gap: 2px;">
+                    <div style="flex:1; background: var(--colors-m-blue-light);"></div>
+                    <div style="flex:1; background: var(--colors-m-blue-dark);"></div>
+                    <div style="flex:1; background: var(--colors-m-red);"></div>
+                </div>
+                SIMINVENT
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-3">
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}" href="{% url 'home' %}">
+                            BERANDA
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.resolver_match.url_name == 'inventory_list' %}active{% endif %}" href="{% url 'inventory_list' %}">
+                            INVENTARIS
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.resolver_match.url_name == 'borrow_item' %}active{% endif %}" href="{% url 'borrow_item' %}">
+                            PEMINJAMAN
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.resolver_match.url_name == 'about' %}active{% endif %}" href="{% url 'about' %}">
+                            TENTANG
+                        </a>
+                    </li>
+                    <li class="nav-item ms-lg-2">
+                        {% if user.is_authenticated %}
+                        <a class="btn-primary-custom" href="{% url 'dashboard' %}">
+                            DASHBOARD
+                        </a>
+                        {% else %}
+                        <a class="btn-primary-custom" href="{% url 'login' %}">
+                            LOGIN ADMIN
+                        </a>
+                        {% endif %}
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Messages / Alerts -->
+    {% if messages %}
+    <div class="position-fixed top-0 end-0 p-3" style="z-index: 9999; margin-top: 70px;">
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show bg-dark text-white rounded-0 border-0" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert"></button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Main Content -->
+    {% block content %}{% endblock %}
+
+    <!-- Footer -->
+    <footer class="footer-custom mt-5">
+        <div class="container">
+            <div class="m-stripe-divider mb-5">
+                <div class="stripe-blue-light"></div>
+                <div class="stripe-blue-dark"></div>
+                <div class="stripe-red"></div>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <h5 class="text-white mb-3">SIMINVENT</h5>
+                    <p class="text-muted">Sistem Informasi Inventaris dan Peminjaman Barang BEM FMIPA Universitas Syiah Kuala. Mengelola inventaris dengan mudah dan efisien.</p>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h5 class="text-white mb-3">NAVIGASI</h5>
+                    <ul class="list-unstyled footer-links">
+                        <li class="mb-2"><a href="{% url 'home' %}">BERANDA</a></li>
+                        <li class="mb-2"><a href="{% url 'inventory_list' %}">INVENTARIS</a></li>
+                        <li class="mb-2"><a href="{% url 'borrow_item' %}">PEMINJAMAN</a></li>
+                        <li class="mb-2"><a href="{% url 'about' %}">TENTANG</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="text-white mb-3">KONTAK</h5>
+                    <ul class="list-unstyled footer-links text-muted">
+                        <li class="mb-2">Darussalam, Banda Aceh</li>
+                        <li class="mb-2">bem@fmipa.usk.ac.id</li>
+                        <li class="mb-2">+62 812-3456-7890</li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="text-white mb-3">SOSIAL MEDIA</h5>
+                    <ul class="list-unstyled footer-links">
+                        <li class="mb-2"><a href="#">INSTAGRAM</a></li>
+                        <li class="mb-2"><a href="#">FACEBOOK</a></li>
+                        <li class="mb-2"><a href="#">X / TWITTER</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="text-center mt-5 pt-4 border-top border-secondary text-muted" style="font-size: 12px; letter-spacing: 0.5px;">
+                <p>&copy; {{ current_year|default:"2024" }} SIMINVENT BEM FMIPA USK. ALL RIGHTS RESERVED.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="{% static 'js/main.js' %}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

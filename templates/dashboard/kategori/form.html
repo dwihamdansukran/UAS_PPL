@@ -1,0 +1,34 @@
+{% extends 'dashboard/base_dashboard.html' %}
+
+{% block page_title %}{{ title|upper }}{% endblock %}
+
+{% block dashboard_content %}
+<div class="row">
+    <div class="col-lg-6">
+        <div class="p-5" style="background: var(--colors-surface-card); border: 1px solid var(--colors-hairline);">
+            <form method="POST" id="kategoriForm">
+                {% csrf_token %}
+
+                <div class="mb-5">
+                    <label for="{{ form.nama_kategori.id_for_label }}" class="form-label-custom">
+                        NAMA KATEGORI
+                    </label>
+                    {{ form.nama_kategori }}
+                    {% if form.nama_kategori.errors %}
+                    <div class="text-danger small mt-1">{{ form.nama_kategori.errors.0 }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="d-flex gap-3">
+                    <button type="submit" class="btn-primary-custom" style="padding: 12px 32px;">
+                        SIMPAN
+                    </button>
+                    <a href="{% url 'kategori_list' %}" class="text-link text-muted" style="align-self: center; font-size: 12px;">
+                        BATAL
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

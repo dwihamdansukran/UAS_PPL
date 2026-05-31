@@ -1,0 +1,133 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Beranda — SIMINVENT BEM FMIPA USK{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-photo-band" style="background-image: url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?q=80&w=2066&auto=format&fit=crop');">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <div class="hero-content">
+                    <h1 class="mb-4">
+                        THE ULTIMATE<br>INVENTORY SYSTEM.
+                    </h1>
+                    <p class="mb-5 text-white" style="font-size: 20px; max-width: 600px; font-weight: 300;">
+                        Sistem informasi inventaris dan peminjaman barang BEM FMIPA USK. Efisien, transparan, dan terdigitalisasi.
+                    </p>
+                    <div class="d-flex gap-3">
+                        <a href="{% url 'inventory_list' %}" class="btn-primary-custom" style="background: white; color: black;">
+                            LIHAT INVENTARIS
+                        </a>
+                        <a href="{% url 'borrow_item' %}" class="btn-primary-custom text-white">
+                            AJUKAN PEMINJAMAN
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="section-padding" style="background-color: var(--colors-canvas);">
+    <div class="container">
+        <div class="m-stripe-divider mb-5">
+            <div class="stripe-blue-light"></div>
+            <div class="stripe-blue-dark"></div>
+            <div class="stripe-red"></div>
+        </div>
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6">
+                <div class="spec-cell text-center h-100">
+                    <div class="value">{{ total_barang }}</div>
+                    <div class="label">Total Barang</div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="spec-cell text-center h-100">
+                    <div class="value">{{ total_kategori }}</div>
+                    <div class="label">Kategori</div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="spec-cell text-center h-100">
+                    <div class="value">{{ total_peminjaman }}</div>
+                    <div class="label">Total Peminjaman</div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="spec-cell text-center h-100">
+                    <div class="value">{{ barang_tersedia }}</div>
+                    <div class="label">Barang Tersedia</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Items -->
+{% if barang_list %}
+<section class="section-padding">
+    <div class="container">
+        <h2 class="mb-5 text-center">INVENTARIS TERBARU</h2>
+        <div class="row g-4">
+            {% for barang in barang_list %}
+            <div class="col-lg-4 col-md-6">
+                <div class="model-card">
+                    {% if barang.foto %}
+                    <img src="{{ barang.foto.url }}" alt="{{ barang.nama_barang }}">
+                    {% else %}
+                    <div class="d-flex align-items-center justify-content-center bg-dark" style="aspect-ratio: 16/10; margin-bottom: var(--spacing-md);">
+                        <i class="bi bi-image text-muted fs-1"></i>
+                    </div>
+                    {% endif %}
+                    <h3 style="font-size: 32px;" class="mb-1">{{ barang.nama_barang }}</h3>
+                    <p class="text-muted mb-3" style="font-size: 14px;">{{ barang.kategori.nama_kategori }} | Jumlah: {{ barang.jumlah }}</p>
+                    <a href="{% url 'inventory_detail' barang.pk %}" class="text-link mt-auto">EXPLORE THIS ITEM</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="text-center mt-5">
+            <a href="{% url 'inventory_list' %}" class="btn-primary-custom">
+                VIEW ALL ITEMS
+            </a>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- About Section Snippet -->
+<section class="section-padding bg-dark">
+    <div class="container">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-6">
+                <h2>ENGINEERED FOR EFFICIENCY.</h2>
+                <p class="mb-4 text-muted" style="font-size: 18px;">
+                    SIMINVENT dirancang dengan presisi untuk memenuhi kebutuhan pengelolaan aset yang cepat dan akurat. 
+                    Mendigitalisasi proses manual menjadi alur kerja yang terotomatisasi.
+                </p>
+                <a href="{% url 'about' %}" class="text-link">READ MORE ABOUT US</a>
+            </div>
+            <div class="col-lg-6">
+                <div class="row g-4">
+                    <div class="col-sm-6">
+                        <div class="p-4" style="border: 1px solid var(--colors-hairline);">
+                            <h4 class="mb-3"><i class="bi bi-shield-check text-white mb-2 d-block"></i>SECURE</h4>
+                            <p class="text-muted small mb-0">Keamanan data terjamin dengan autentikasi.</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="p-4" style="border: 1px solid var(--colors-hairline);">
+                            <h4 class="mb-3"><i class="bi bi-lightning text-white mb-2 d-block"></i>FAST</h4>
+                            <p class="text-muted small mb-0">Performa tinggi dan responsif di semua perangkat.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

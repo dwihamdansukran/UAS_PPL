@@ -1,0 +1,29 @@
+{% extends 'dashboard/base_dashboard.html' %}
+
+{% block page_title %}HAPUS PEMINJAMAN{% endblock %}
+
+{% block dashboard_content %}
+<div class="row">
+    <div class="col-lg-6">
+        <div class="p-5" style="background: var(--colors-surface-card); border: 1px solid var(--colors-m-red);">
+            <div class="mb-4">
+                <i class="bi bi-exclamation-triangle-fill fs-1 text-danger"></i>
+            </div>
+            <h4 class="text-white mb-3">HAPUS PEMINJAMAN?</h4>
+            <p class="text-muted mb-5">Apakah Anda yakin ingin menghapus data peminjaman oleh <strong class="text-white">{{ peminjaman.nama_peminjam|upper }}</strong>?</p>
+
+            <form method="POST" class="delete-form" id="deletePeminjamanForm">
+                {% csrf_token %}
+                <div class="d-flex gap-3">
+                    <button type="submit" class="btn-primary-custom" style="background: var(--colors-m-red); border-color: var(--colors-m-red); padding: 12px 32px;">
+                        HAPUS DATA
+                    </button>
+                    <a href="{% url 'peminjaman_list' %}" class="text-link text-muted" style="align-self: center; font-size: 12px;">
+                        BATAL
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

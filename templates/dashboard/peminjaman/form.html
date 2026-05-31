@@ -1,0 +1,99 @@
+{% extends 'dashboard/base_dashboard.html' %}
+
+{% block page_title %}{{ title|upper }}{% endblock %}
+
+{% block dashboard_content %}
+<div class="row">
+    <div class="col-lg-8">
+        <div class="p-5" style="background: var(--colors-surface-card); border: 1px solid var(--colors-hairline);">
+            <form method="POST" id="peminjamanForm">
+                {% csrf_token %}
+
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <label for="{{ form.nama_peminjam.id_for_label }}" class="form-label-custom">
+                            NAMA LENGKAP
+                        </label>
+                        {{ form.nama_peminjam }}
+                        {% if form.nama_peminjam.errors %}
+                        <div class="text-danger small mt-1">{{ form.nama_peminjam.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="col-md-6">
+                        <label for="{{ form.nim.id_for_label }}" class="form-label-custom">
+                            NIM
+                        </label>
+                        {{ form.nim }}
+                        {% if form.nim.errors %}
+                        <div class="text-danger small mt-1">{{ form.nim.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="col-md-6">
+                        <label for="{{ form.no_hp.id_for_label }}" class="form-label-custom">
+                            NOMOR HP / WHATSAPP
+                        </label>
+                        {{ form.no_hp }}
+                        {% if form.no_hp.errors %}
+                        <div class="text-danger small mt-1">{{ form.no_hp.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="col-md-6">
+                        <label for="{{ form.barang.id_for_label }}" class="form-label-custom">
+                            BARANG
+                        </label>
+                        {{ form.barang }}
+                        {% if form.barang.errors %}
+                        <div class="text-danger small mt-1">{{ form.barang.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="col-md-4">
+                        <label for="{{ form.tanggal_pinjam.id_for_label }}" class="form-label-custom">
+                            TGL PINJAM
+                        </label>
+                        {{ form.tanggal_pinjam }}
+                        {% if form.tanggal_pinjam.errors %}
+                        <div class="text-danger small mt-1">{{ form.tanggal_pinjam.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="col-md-4">
+                        <label for="{{ form.tanggal_kembali.id_for_label }}" class="form-label-custom">
+                            TGL KEMBALI
+                        </label>
+                        {{ form.tanggal_kembali }}
+                        {% if form.tanggal_kembali.errors %}
+                        <div class="text-danger small mt-1">{{ form.tanggal_kembali.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="col-md-4">
+                        <label for="{{ form.status.id_for_label }}" class="form-label-custom">
+                            STATUS
+                        </label>
+                        {{ form.status }}
+                        {% if form.status.errors %}
+                        <div class="text-danger small mt-1">{{ form.status.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="col-12">
+                        <label for="{{ form.keperluan.id_for_label }}" class="form-label-custom">
+                            KEPERLUAN
+                        </label>
+                        {{ form.keperluan }}
+                        {% if form.keperluan.errors %}
+                        <div class="text-danger small mt-1">{{ form.keperluan.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="d-flex gap-3 mt-5 border-top border-secondary pt-4">
+                    <button type="submit" class="btn-primary-custom" style="padding: 12px 32px;">
+                        SIMPAN
+                    </button>
+                    <a href="{% url 'peminjaman_list' %}" class="text-link text-muted" style="align-self: center; font-size: 12px;">
+                        BATAL
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,104 @@
+{% extends 'dashboard/base_dashboard.html' %}
+
+{% block title %}Dashboard Admin — SIMINVENT BEM FMIPA USK{% endblock %}
+{% block page_title %}DASHBOARD OVERVIEW{% endblock %}
+
+{% block dashboard_content %}
+<!-- Stats Cards -->
+<div class="row g-4 mb-5">
+    <div class="col-xl-3 col-md-6">
+        <div class="spec-cell h-100">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div class="label text-muted">TOTAL BARANG</div>
+                <i class="bi bi-box-seam fs-4 text-white"></i>
+            </div>
+            <div class="value">{{ stats.total_barang }}</div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-6">
+        <div class="spec-cell h-100">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div class="label text-muted">TOTAL KATEGORI</div>
+                <i class="bi bi-tags fs-4 text-white"></i>
+            </div>
+            <div class="value">{{ stats.total_kategori }}</div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-6">
+        <div class="spec-cell h-100">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div class="label text-muted">PEMINJAMAN PENDING</div>
+                <i class="bi bi-hourglass-split fs-4 text-warning"></i>
+            </div>
+            <div class="value">{{ stats.peminjaman_pending }}</div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-6">
+        <div class="spec-cell h-100">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div class="label text-muted">SEDANG DIPINJAM</div>
+                <i class="bi bi-arrow-left-right fs-4 text-info"></i>
+            </div>
+            <div class="value">{{ stats.sedang_dipinjam }}</div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- Peminjaman Terbaru -->
+    <div class="col-xl-8">
+        <div class="p-4 h-100" style="background: var(--colors-surface-card); border: 1px solid var(--colors-hairline);">
+            <div class="d-flex justify-content-between align-items-center border-bottom border-secondary pb-3 mb-4">
+                <h5 class="mb-0 text-white">PEMINJAMAN TERBARU</h5>
+                <a href="{% url 'peminjaman_list' %}" class="text-link" style="font-size: 12px; font-weight: 300;">LIHAT SEMUA</a>
+            </div>
+            <div class="table-responsive">
+                <table class="table-custom">
+                    <thead>
+                        <tr>
+                            <th>Peminjam</th>
+                            <th>Barang</th>
+                            <th>Tgl Pinjam</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for p in recent_peminjaman %}
+                        <tr>
+                            <td class="text-white">{{ p.nama_peminjam|upper }}</td>
+                            <td>{{ p.barang.nama_barang|upper }}</td>
+                            <td>{{ p.tanggal_pinjam|date:"d/m/Y" }}</td>
+                            <td>
+                                <span class="badge-custom badge-{{ p.status|lower }}">{{ p.status }}</span>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="4" class="text-center py-4 text-muted">Belum ada peminjaman terbaru</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="col-xl-4">
+        <div class="p-4 h-100" style="background: var(--colors-surface-card); border: 1px solid var(--colors-hairline);">
+            <h5 class="border-bottom border-secondary pb-3 mb-4 text-white">AKSI CEPAT</h5>
+            <div class="d-grid gap-3">
+                <a href="{% url 'barang_create' %}" class="btn-primary-custom text-start justify-content-start" style="padding: 16px;">
+                    <i class="bi bi-plus-lg me-2"></i> TAMBAH BARANG BARU
+                </a>
+                <a href="{% url 'kategori_create' %}" class="btn-primary-custom text-start justify-content-start" style="padding: 16px;">
+                    <i class="bi bi-plus-lg me-2"></i> TAMBAH KATEGORI BARU
+                </a>
+                <a href="{% url 'peminjaman_create' %}" class="btn-primary-custom text-start justify-content-start" style="padding: 16px; background: var(--colors-on-dark); color: var(--colors-canvas);">
+                    <i class="bi bi-clipboard-plus me-2"></i> CATAT PEMINJAMAN
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

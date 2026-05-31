@@ -1,0 +1,49 @@
+{% extends 'dashboard/base_dashboard.html' %}
+
+{% block page_title %}MANAJEMEN KATEGORI{% endblock %}
+
+{% block dashboard_content %}
+<div class="p-4" style="background: var(--colors-surface-card); border: 1px solid var(--colors-hairline);">
+    <div class="d-flex justify-content-between align-items-center border-bottom border-secondary pb-3 mb-4">
+        <h5 class="mb-0 text-white">DAFTAR KATEGORI</h5>
+        <a href="{% url 'kategori_create' %}" class="btn-primary-custom" style="padding: 10px 20px; font-size: 12px;">
+            TAMBAH KATEGORI
+        </a>
+    </div>
+    <div class="table-responsive">
+        <table class="table-custom w-100">
+            <thead>
+                <tr>
+                    <th style="width: 50px;">NO</th>
+                    <th>NAMA KATEGORI</th>
+                    <th>JUMLAH BARANG</th>
+                    <th>DIBUAT PADA</th>
+                    <th style="width: 120px;">AKSI</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for kat in kategori_list %}
+                <tr>
+                    <td class="text-white">{{ forloop.counter }}</td>
+                    <td class="text-white fw-bold">{{ kat.nama_kategori|upper }}</td>
+                    <td>
+                        <span class="badge-custom border-secondary text-muted">{{ kat.jumlah_barang }} BARANG</span>
+                    </td>
+                    <td>{{ kat.created_at|date:"d/m/Y H:i" }}</td>
+                    <td>
+                        <div class="d-flex gap-2">
+                            <a href="{% url 'kategori_update' kat.pk %}" class="text-link text-white" style="font-size: 12px; font-weight: normal;">EDIT</a>
+                            <a href="{% url 'kategori_delete' kat.pk %}" class="text-link" style="font-size: 12px; color: var(--colors-m-red); font-weight: normal;">HAPUS</a>
+                        </div>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5" class="text-center py-5 text-muted">Belum ada kategori</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
